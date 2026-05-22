@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本大理不神宮</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⛩️ 日本大理不神宮 ⛩️</h1>
+            <p class="subtitle">由緒正しき理不尽の聖地</p>
+        </header>
+
+        <section id="home-view" class="view active">
+            <div class="honden-graphic">
+                <div class="torii">⛩️</div>
+                <div class="box-container">
+                    <div id="omikuji-box" class="omikuji-box">御神籤</div>
+                </div>
+            </div>
+            <p class="instructions">心を落ち着かせ、願いを込めてボタンを押すか、スマホを振るのじゃ…</p>
+            <button id="draw-btn" class="btn btn-primary">おみくじを引く</button>
+            <button id="to-history-btn" class="btn btn-secondary">御朱印帳（履歴）を見る</button>
+        </section>
+
+        <section id="result-view" class="view">
+            <div class="result-card">
+                <div class="result-header">謹んで運勢をお告げいたします</div>
+                <div id="result-unsei" class="unsei-text">大吉</div>
+                <hr class="shimenawa">
+                <div id="result-text" class="result-body-text">
+                    </div>
+            </div>
+            <div class="action-group">
+                <button id="line-share-btn" class="btn btn-line">🟢 LINEで送りつけて呪う</button>
+                <button id="save-btn" class="btn btn-save">💾 御朱印帳に保存する</button>
+                <button id="retry-btn" class="btn btn-primary">もう一度引く</button>
+                <button id="back-home-btn" class="btn btn-secondary">本殿へ戻る</button>
+            </div>
+        </section>
+
+        <section id="history-view" class="view">
+            <h2>📖 御朱印帳（過去5回まで）</h2>
+            <p class="history-note">※これ以上は神仏のバグを引き起こすため保存できぬ仕様じゃ。</p>
+            <div id="history-list" class="history-list">
+                </div>
+            <button id="history-back-btn" class="btn btn-secondary">本殿へ戻る</button>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

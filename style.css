@@ -1,0 +1,238 @@
+/* 基本設定 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #1a0f0f; /* 深みのある黒・漆イメージ */
+    color: #333;
+    font-family: "Times New Roman", "Yu Mincho", "游明朝", serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background-color: #fcfaf2; /* 和紙のような生成り色 */
+    border: 8px double #8a1818; /* 鳥居の朱色・エンジ */
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    width: 100%;
+    max-width: 450px;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+/* ヘッダー */
+header h1 {
+    color: #8a1818;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* 画面切り替え制御 */
+.view {
+    display: none;
+}
+
+.view.active {
+    display: block;
+}
+
+/* ホーム画面（本殿グラフィック） */
+.honden-graphic {
+    margin: 40px 0;
+}
+
+.torii {
+    font-size: 5rem;
+    line-height: 1;
+}
+
+.box-container {
+    perspective: 1000px;
+    margin-top: 20px;
+}
+
+.omikuji-box {
+    width: 100px;
+    height: 180px;
+    background-color: #d4a359; /* 金塗りの木箱イメージ */
+    border: 3px solid #8a1818;
+    border-radius: 10px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #8a1818;
+    writing-mode: vertical-rl;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* おみくじが揺れるアニメーション */
+.shake {
+    animation: shake-box 0.1s infinite;
+}
+
+@keyframes shake-box {
+    0% { transform: translate(2px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-2deg); }
+    20% { transform: translate(-3px, 0px) rotate(2deg); }
+    30% { transform: translate(0px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(2px, 1px) rotate(-2deg); }
+    80% { transform: translate(-1px, -1px) rotate(2deg); }
+    90% { transform: translate(2px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+.instructions {
+    font-size: 0.9rem;
+    color: #555;
+    margin: 20px 10px;
+    line-height: 1.6;
+}
+
+/* ボタン共通 */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background-color: #8a1818;
+    color: white;
+}
+
+.btn-primary:hover { background-color: #a62424; }
+
+.btn-secondary {
+    background-color: #e6e2d3;
+    color: #444;
+    border: 1px solid #ccc;
+}
+
+.btn-secondary:hover { background-color: #dad5c5; }
+
+.btn-line {
+    background-color: #06C755;
+    color: white;
+}
+
+.btn-line:hover { background-color: #05b34c; }
+
+.btn-save {
+    background-color: #d4a359;
+    color: #1a0f0f;
+}
+
+.btn-save:hover { background-color: #c29247; }
+
+/* おみくじ結果画面 */
+.result-card {
+    background-color: #fff;
+    border: 2px dashed #8a1818;
+    padding: 30px 15px;
+    margin-bottom: 25px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+}
+
+.result-header {
+    font-size: 0.85rem;
+    color: #888;
+    letter-spacing: 1px;
+}
+
+.unsei-text {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #8a1818;
+    margin: 15px 0;
+}
+
+.shimenawa {
+    border: 0;
+    height: 4px;
+    background: repeating-linear-gradient(45deg, #d4a359, #d4a359 10px, #8a1818 10px, #8a1818 20px);
+    margin: 20px 0;
+}
+
+.result-body-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #222;
+    text-align: left;
+    word-break: break-all;
+}
+
+/* 御朱印帳（履歴）画面 */
+.history-note {
+    font-size: 0.8rem;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.history-list {
+    max-height: 320px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    padding-right: 5px;
+}
+
+.history-item {
+    background: white;
+    border: 1px solid #ddd;
+    border-left: 5px solid #d4a359;
+    padding: 12px;
+    margin-bottom: 10px;
+    text-align: left;
+    position: relative;
+}
+
+.history-unsei {
+    font-weight: bold;
+    color: #8a1818;
+    margin-bottom: 4px;
+}
+
+.history-text {
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.delete-item-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: none;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.delete-item-btn:hover { color: #8a1818; }

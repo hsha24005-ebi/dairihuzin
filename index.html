@@ -3,51 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>日本大理不神宮</title>
+    <title>日本大理不神宮（にほんだいりふじんぐう）</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>⛩️ 日本大理不神宮 ⛩️</h1>
-            <p class="subtitle">由緒正しき理不尽の聖地</p>
-        </header>
 
-        <section id="home-view" class="view active">
-            <div class="honden-graphic">
-                <div class="torii">⛩️</div>
-                <div class="box-container">
-                    <div id="omikuji-box" class="omikuji-box">御神籤</div>
+    <audio id="bgm" loop src="https://example.com/gagaku.mp3"></audio>
+    <audio id="se-shake" src="https://example.com/shake.mp3"></audio>
+    <audio id="se-result" src="https://example.com/result.mp3"></audio>
+
+    <div class="container">
+        
+        <section id="screen-home" class="screen active">
+            <div class="shrine-gate">⛩️</div>
+            <h1 class="shrine-title">日本大理不神宮</h1>
+            <p class="shrine-sub">〜 厳かなる理不尽の聖地 〜</p>
+            
+            <div class="main-visual">
+                <div class="omikuji-box-home">
+                    <div class="box-top-hole"></div>
+                    <div class="box-text">大理不神</div>
+                </div>
+                <p class="hint-text">スマホを振るか、下のボタンを押せ…</p>
+            </div>
+
+            <div class="button-group">
+                <button id="btn-draw" class="btn btn-primary">おみくじを引く</button>
+                <button id="btn-go-history" class="btn btn-secondary">御朱印帳（履歴）</button>
+            </div>
+        </section>
+
+        <section id="screen-result" class="screen">
+            <div id="animation-layer" class="hidden">
+                <div class="gogou-effect"></div>
+                <div class="omikuji-box-anime">⛩️ 御神籤 ⛩️</div>
+            </div>
+
+            <div id="result-content" class="hidden">
+                <div class="result-paper">
+                    <div class="unsei-title" id="display-unsei">大吉</div>
+                    <hr class="mizuhiki">
+                    <div class="rihujin-text" id="display-text">
+                        通学路の信号がすべて青になる。ただし、あなたが全速力で走った場合のみ。
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button id="btn-curse" class="btn btn-curse">『LINEで送りつけて呪う』</button>
+                    <button id="btn-save" class="btn btn-save">結果を御朱印帳に保存</button>
+                    <button id="btn-retry" class="btn btn-primary">もう一度引く</button>
+                    <button id="btn-back-home" class="btn btn-secondary">境内（ホーム）へ戻る</button>
                 </div>
             </div>
-            <p class="instructions">心を落ち着かせ、願いを込めてボタンを押すか、スマホを振るのじゃ…</p>
-            <button id="draw-btn" class="btn btn-primary">おみくじを引く</button>
-            <button id="to-history-btn" class="btn btn-secondary">御朱印帳（履歴）を見る</button>
         </section>
 
-        <section id="result-view" class="view">
-            <div class="result-card">
-                <div class="result-header">謹んで運勢をお告げいたします</div>
-                <div id="result-unsei" class="unsei-text">大吉</div>
-                <hr class="shimenawa">
-                <div id="result-text" class="result-body-text">
-                    </div>
-            </div>
-            <div class="action-group">
-                <button id="line-share-btn" class="btn btn-line">🟢 LINEで送りつけて呪う</button>
-                <button id="save-btn" class="btn btn-save">💾 御朱印帳に保存する</button>
-                <button id="retry-btn" class="btn btn-primary">もう一度引く</button>
-                <button id="back-home-btn" class="btn btn-secondary">本殿へ戻る</button>
-            </div>
-        </section>
+        <section id="screen-history" class="screen">
+            <h2 class="section-title">御朱印帳（保存履歴）</h2>
+            <p class="history-cap">最大5回まで神仏のバグを起こさず保存可能</p>
 
-        <section id="history-view" class="view">
-            <h2>📖 御朱印帳（過去5回まで）</h2>
-            <p class="history-note">※これ以上は神仏のバグを引き起こすため保存できぬ仕様じゃ。</p>
             <div id="history-list" class="history-list">
                 </div>
-            <button id="history-back-btn" class="btn btn-secondary">本殿へ戻る</button>
+
+            <div class="button-group">
+                <button id="btn-history-back" class="btn btn-secondary">境内（ホーム）へ戻る</button>
+            </div>
         </section>
+
     </div>
 
     <script src="script.js"></script>
